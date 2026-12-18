@@ -2,7 +2,7 @@ const box=document.querySelector('#openFile');
 const hint=document.querySelector('#hint');
 function render(value){
   box.checked=value;
-  hint.textContent=value?'Use the default app for supported files.':'Open the containing folder.';
+  hint.textContent=value?'Open all file types. Beware of executables.':'Open the containing folder.';
 }
 chrome.storage.local.get({openFile:false}).then(({openFile})=>{
   render(openFile);

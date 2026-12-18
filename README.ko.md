@@ -6,6 +6,8 @@
 
 Google Chat에 올라온 Windows 폴더를 클릭해 탐색기로 엽니다. 파일은 기본적으로 상위 폴더가 열립니다.
 
+**로컬 처리 · 개인정보 수집 없음** — 이 확장 프로그램과 도우미는 PC에서 경로를 처리하며 채팅 내용, 파일 경로, 사용 기록을 개발자에게 보내지 않습니다. 네트워크 공유와 연결 앱의 통신은 별개입니다.
+
 ## 다운로드 · v1
 
 | 언어 | ZIP | 파일 보기 | 설치 |
@@ -14,7 +16,7 @@ Google Chat에 올라온 Windows 폴더를 클릭해 탐색기로 엽니다. 파
 | English | [EN ZIP](https://github.com/tardis7732/GoogleChatPathOpener/releases/download/v1/GoogleChatPathOpener-v1-EN.zip) | [packages/EN](https://github.com/tardis7732/GoogleChatPathOpener/tree/main/packages/v1/EN) | [EN.txt](https://github.com/tardis7732/GoogleChatPathOpener/blob/main/docs/EN.txt) |
 | 소스 | [GitHub-Source.zip](https://github.com/tardis7732/GoogleChatPathOpener/releases/download/v1/GitHub-Source.zip) | [main](https://github.com/tardis7732/GoogleChatPathOpener/tree/main) | [build.ps1](https://github.com/tardis7732/GoogleChatPathOpener/blob/main/build.ps1) |
 
-[Latest release](https://github.com/tardis7732/GoogleChatPathOpener/releases/latest) · [SHA256.txt](https://github.com/tardis7732/GoogleChatPathOpener/releases/download/v1/SHA256.txt) · [C#](https://github.com/tardis7732/GoogleChatPathOpener/blob/main/Host.cs) · [Chrome](https://github.com/tardis7732/GoogleChatPathOpener/tree/main/extension) · [Install](https://github.com/tardis7732/GoogleChatPathOpener/tree/main/installers) · [Uninstall](https://github.com/tardis7732/GoogleChatPathOpener/blob/main/Uninstall.cmd)
+[GitHub-Source.zip.p7s](https://github.com/tardis7732/GoogleChatPathOpener/releases/download/v1/GitHub-Source.zip.p7s) · [Latest release](https://github.com/tardis7732/GoogleChatPathOpener/releases/latest) · [SHA256.txt](https://github.com/tardis7732/GoogleChatPathOpener/releases/download/v1/SHA256.txt) · [C#](https://github.com/tardis7732/GoogleChatPathOpener/blob/main/Host.cs) · [Chrome](https://github.com/tardis7732/GoogleChatPathOpener/tree/main/extension) · [Install](https://github.com/tardis7732/GoogleChatPathOpener/tree/main/installers) · [Uninstall](https://github.com/tardis7732/GoogleChatPathOpener/blob/main/Uninstall.cmd)
 
 ![경로와 설정 예시](docs/ko.png)
 
@@ -22,7 +24,7 @@ Google Chat에 올라온 Windows 폴더를 클릭해 탐색기로 엽니다. 파
 
 Windows x64, Chrome, .NET Framework가 필요합니다. **Install.cmd만으로는 설치할 수 없습니다.**
 
-1. 원본 실행 파일은 Local Test 자체 서명이며 공인 서명이 아닙니다. 자동 빌드는 미서명입니다. PowerShell에서 `Get-FileHash .\GoogleChatPathOpener-v1-KO.zip` 결과를 SHA256.txt와 비교하세요. 과거 별도 설치 파일이 격리된 원인은 미확인입니다. 보안 경고가 뜨면 중단하세요.
+1. 배포 실행 파일은 Local Test 자체 서명이며 공인 서명이 아닙니다. 자동 빌드는 미서명입니다. PowerShell에서 `Get-FileHash .\GoogleChatPathOpener-v1-KO.zip` 결과를 SHA256.txt와 비교하세요. 과거 별도 설치 파일이 격리된 원인은 미확인입니다. 보안 경고가 뜨면 중단하세요.
 2. ZIP 전체를 풀고 일반 사용자로 `Install.cmd`를 실행하세요.
 3. `chrome://extensions`에서 개발자 모드를 켜고 **압축해제된 확장 프로그램을 로드합니다**로 `%LOCALAPPDATA%\VfxChatFolders\extension`을 선택한 뒤 채팅을 새로고침하세요.
 
@@ -32,7 +34,7 @@ Windows x64, Chrome, .NET Framework가 필요합니다. **Install.cmd만으로�
 
 ## 사용법과 제한
 
-팝업에서 **파일 바로 열기**를 켜면 지원 파일을 기본 앱으로 엽니다. UNC 공유는 연결 전에 확인을 요청합니다. 신뢰하는 경로만 여세요. 260자 이상은 지원하지 않으며 서식으로 나뉜 경로는 인식하지 못할 수 있습니다.
+팝업에서 **파일 바로 열기**를 켜면 확장자 제한 없이 Windows에 열기를 요청합니다. 기본 앱이 없으면 열리지 않을 수 있습니다. 일부 실행 파일과 스크립트는 열기 전에 확인창이 뜹니다. 다른 형식도 코드를 실행할 수 있으니 주의하세요. UNC 공유는 연결 전에 확인을 요청합니다. 신뢰하는 경로만 여세요. 260자 이상은 지원하지 않으며 서식으로 나뉜 경로는 인식하지 못할 수 있습니다.
 
 ```text
 C:\Projects\Shots
@@ -41,11 +43,9 @@ file:///C:/Projects/notes.pdf
 \\server\share\shots
 ```
 
-**바로 열기 지원 형식**
-
-MOV MP4 M4V MXF AVI MKV WEBM WMV MPG MPEG M2TS MP3 WAV AIF AIFF FLAC M4A AAC OGG JPG JPEG PNG GIF WEBP TIF TIFF BMP EXR DPX HEIC PSD PSB AI PDF TXT DOCX XLSX PPTX AEP PRPROJ
-
 ## 권한과 개인정보
+
+**로컬 처리 · 개인정보 수집 없음** — 이 확장 프로그램과 도우미는 PC에서 경로를 처리하며 채팅 내용, 파일 경로, 사용 기록을 개발자에게 보내지 않습니다. 네트워크 공유와 연결 앱의 통신은 별개입니다.
 
 Google Chat과 Gmail의 지원 채팅 프레임에서 표시된 텍스트를 읽습니다. storage는 설정을 로컬에 저장하고 nativeMessaging은 선택한 경로와 설정을 C# 도우미로 전달합니다. 설치 시 현재 사용자 레지스트리에 도우미를 등록합니다. 공유 서버에 Windows 인증 정보가 전달될 수 있습니다.
 
@@ -64,7 +64,7 @@ Windows에서 .NET Framework 64비트 C# 컴파일러가 설치된 환경으로 
 
 ## FAQ
 
-**파일 대신 폴더가 열리나요?** 바로 열기 설정을 확인하세요. 목록 밖의 파일이나 재분석 지점 파일은 상위 폴더로 열립니다.
+**파일 대신 폴더가 열리나요?** 바로 열기 설정을 확인하세요. 기본값은 꺼짐입니다.
 
 **도우미 연결에 실패하나요?** 전체 패키지를 다시 설치하고 확장 프로그램을 새로고침하세요.
 

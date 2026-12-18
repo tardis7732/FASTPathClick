@@ -14,7 +14,7 @@ foreach($lang in 'KO','EN'){
    [IO.File]::WriteAllText($file.FullName,$text,[Text.UTF8Encoding]::new($false))
   }
  }
- & $csc /nologo /codepage:65001 /target:winexe "/out:$folder\ChatFolders.exe" /reference:System.Web.Extensions.dll "$folder\Host.cs"
+ & $csc /nologo /codepage:65001 /target:winexe "/out:$folder\ChatFolders.exe" /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll "$folder\Host.cs"
  if($LASTEXITCODE){throw 'Helper build failed'}
  Copy-Item "installers\$lang.cmd" "$folder\Install.cmd"
  Copy-Item "docs\$lang.txt" "$folder\README.txt"

@@ -6,6 +6,8 @@
 
 Click a Windows path in Google Chat to open it in Explorer. For files, Explorer opens the containing folder by default.
 
+**Local processing · No personal data collection** — The extension and helper process paths on your PC and send no chat content, paths or usage history to the developer. Network shares and associated apps may communicate separately.
+
 ## Downloads · v1
 
 | Edition | ZIP | Browse | Setup |
@@ -14,7 +16,7 @@ Click a Windows path in Google Chat to open it in Explorer. For files, Explorer 
 | English | [EN ZIP](https://github.com/tardis7732/GoogleChatPathOpener/releases/download/v1/GoogleChatPathOpener-v1-EN.zip) | [packages/EN](https://github.com/tardis7732/GoogleChatPathOpener/tree/main/packages/v1/EN) | [EN.txt](https://github.com/tardis7732/GoogleChatPathOpener/blob/main/docs/EN.txt) |
 | Source | [GitHub-Source.zip](https://github.com/tardis7732/GoogleChatPathOpener/releases/download/v1/GitHub-Source.zip) | [main](https://github.com/tardis7732/GoogleChatPathOpener/tree/main) | [build.ps1](https://github.com/tardis7732/GoogleChatPathOpener/blob/main/build.ps1) |
 
-[Latest release](https://github.com/tardis7732/GoogleChatPathOpener/releases/latest) · [SHA256.txt](https://github.com/tardis7732/GoogleChatPathOpener/releases/download/v1/SHA256.txt) · [C#](https://github.com/tardis7732/GoogleChatPathOpener/blob/main/Host.cs) · [Chrome](https://github.com/tardis7732/GoogleChatPathOpener/tree/main/extension) · [Install](https://github.com/tardis7732/GoogleChatPathOpener/tree/main/installers) · [Uninstall](https://github.com/tardis7732/GoogleChatPathOpener/blob/main/Uninstall.cmd)
+[GitHub-Source.zip.p7s](https://github.com/tardis7732/GoogleChatPathOpener/releases/download/v1/GitHub-Source.zip.p7s) · [Latest release](https://github.com/tardis7732/GoogleChatPathOpener/releases/latest) · [SHA256.txt](https://github.com/tardis7732/GoogleChatPathOpener/releases/download/v1/SHA256.txt) · [C#](https://github.com/tardis7732/GoogleChatPathOpener/blob/main/Host.cs) · [Chrome](https://github.com/tardis7732/GoogleChatPathOpener/tree/main/extension) · [Install](https://github.com/tardis7732/GoogleChatPathOpener/tree/main/installers) · [Uninstall](https://github.com/tardis7732/GoogleChatPathOpener/blob/main/Uninstall.cmd)
 
 ![Chat paths and settings](docs/en.png)
 
@@ -22,7 +24,7 @@ Click a Windows path in Google Chat to open it in Explorer. For files, Explorer 
 
 Requires Windows x64, Chrome and .NET Framework. **Install.cmd alone is insufficient.**
 
-1. Original binaries use a self-signed Local Test certificate without public trust. CI builds are unsigned. Compare `Get-FileHash .\GoogleChatPathOpener-v1-EN.zip` in PowerShell with SHA256.txt. A standalone installer was previously quarantined for an unknown reason. Stop if security software flags a file.
+1. Release binaries use a self-signed Local Test certificate without public trust. CI builds are unsigned. Compare `Get-FileHash .\GoogleChatPathOpener-v1-EN.zip` in PowerShell with SHA256.txt. A standalone installer was previously quarantined for an unknown reason. Stop if security software flags a file.
 2. Extract the entire ZIP and run `Install.cmd` as a standard user.
 3. Enable Developer mode at `chrome://extensions`, choose **Load unpacked**, select `%LOCALAPPDATA%\VfxChatFolders\extension` and refresh Chat.
 
@@ -32,7 +34,7 @@ Requires Windows x64, Chrome and .NET Framework. **Install.cmd alone is insuffic
 
 ## Usage and limits
 
-Enable **Open files directly** in the popup to launch supported files with their default apps. UNC shares prompt before connecting. Only open trusted paths. Paths of 260 characters or more are rejected. Formatting that splits a path can prevent detection.
+Enable **Open files directly** in the popup to open any file type through Windows. Files may require an associated app. Common executable and script types prompt before opening. Other files may also run code. UNC shares prompt before connecting. Only open trusted paths. Paths of 260 characters or more are rejected. Formatting that splits a path can prevent detection.
 
 ```text
 C:\Projects\Shots
@@ -41,11 +43,9 @@ file:///C:/Projects/notes.pdf
 \\server\share\shots
 ```
 
-**Direct-open formats**
-
-MOV MP4 M4V MXF AVI MKV WEBM WMV MPG MPEG M2TS MP3 WAV AIF AIFF FLAC M4A AAC OGG JPG JPEG PNG GIF WEBP TIF TIFF BMP EXR DPX HEIC PSD PSB AI PDF TXT DOCX XLSX PPTX AEP PRPROJ
-
 ## Permissions and privacy
+
+**Local processing · No personal data collection** — The extension and helper process paths on your PC and send no chat content, paths or usage history to the developer. Network shares and associated apps may communicate separately.
 
 Scripts inspect visible text in Google Chat and matching Gmail chat frames. storage saves the preference locally. nativeMessaging sends the selected path and setting to the C# helper registered under the current user’s registry by the installer. Windows may authenticate to a share server.
 
@@ -64,7 +64,7 @@ Run from the source root on Windows with the 64-bit .NET Framework C# compiler i
 
 ## FAQ
 
-**Why does a folder open?** Check the popup switch. Unlisted types and reparse-point files open their parent folder.
+**Why does a folder open?** Check the popup switch. Direct opening is off by default.
 
 **Helper unavailable?** Reinstall the complete package and reload the extension.
 

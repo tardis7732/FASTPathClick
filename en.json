@@ -1,10 +1,10 @@
-{
+{ "이 파일은 프로그램을 실행할 수 있습니다. 열까요?": "This file can run a program. Open it?",
   "구글챗 경로바로열기": "Path Opener for Google Chat",
   "lang=\"ko\"": "lang=\"en\"",
   "채팅에 올라온 폴더 경로를 탐색기로 열어요.": "Open folder paths in chat with File Explorer.",
   "파일 바로 열기": "Open files directly",
   "파일이 있는 폴더를 열어요.": "Open the containing folder.",
-  "지원하는 파일을 기본 앱으로 열어요.": "Use the default app for supported files.",
+  "모든 형식을 열어요. 실행 파일에 주의하세요.": "Open all file types. Beware of executables.",
   "저장하지 못했어요. 다시 시도해 주세요.": "Could not save. Please try again.",
   "폴더 또는 기본 앱으로 열기": "Open folder or use the default app",
   "탐색기로 폴더 열기": "Open in File Explorer",

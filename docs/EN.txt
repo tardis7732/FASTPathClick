@@ -6,7 +6,7 @@ Click Load unpacked and select this folder:
 If already installed, click Reload on the extension. Refresh your Google Chat tab.
 
 Click a folder path to open File Explorer. File paths open their containing folder by default.
-Turn on Open files directly in the popup to use the default app for supported files.
+Turn on Open files directly in the popup to open any file type through Windows. Executables and scripts can run code.
 Quote paths with spaces for best results. Open only trusted files and network shares.
 Both builds use the same installation folder. Installing another language replaces the previous one.
 To uninstall, remove the extension from Chrome and run Uninstall.cmd from this package.
