@@ -11,7 +11,7 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - shell: pwsh
@@ -19,7 +19,7 @@ jobs:
           Get-Item "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
           ./build.ps1
           ./package.ps1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: release
           path: |
@@ -32,11 +32,17 @@ jobs:
       contents: write
     runs-on: windows-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           name: release
       - shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh release view $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY --json url
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host 'Keeping the existing release and its original assets.'
+            exit 0
+          }
           gh release create $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY --verify-tag --generate-notes @(Get-ChildItem *.zip,SHA256.txt -Name)
+
