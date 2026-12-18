@@ -1,7 +1,7 @@
 {
-  "name": "googlechatpathopener",
-  "description": "Open Windows paths from Google Chat",
-  "path": "GoogleChatPathOpener.exe",
+  "name": "fastpathclick",
+  "description": "Open Windows paths from the browser",
+  "path": "FASTPathClick.exe",
   "type": "stdio",
   "allowed_origins": [
     "chrome-extension://cpodohamdfoladgbhgfgembdohnonhnp/"

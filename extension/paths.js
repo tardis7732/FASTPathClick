@@ -1,4 +1,10 @@
-const defaults={openFile:false};
+const broad=['https://*/*','http://*/*'];
+const builtins=['https://chat.google.com','https://mail.google.com'];
+const defaults={openFile:false,everywhere:false,liveAll:false,sites:builtins,live:builtins};
+function siteOf(value){
+ try{const u=new URL(value);if(!['http:','https:'].includes(u.protocol)||u.username||u.password||u.hostname.includes('*')||u.hostname.includes(':'))return '';return u.protocol+'//'+u.hostname}catch{return ''}
+}
+function matchesSite(url,s){const site=siteOf(url);return !!site&&(s.everywhere||s.sites.includes(site))}
 function driveOf(p){return p.startsWith('\\\\')?'UNC':p[0].toUpperCase()}
 
 function normalizePath(raw){
@@ -42,3 +48,5 @@ function parsePaths(text){
  }
  return out;
 }
+
+function isLive(s){return s.liveAll||s.live.includes(siteOf(location.href))}

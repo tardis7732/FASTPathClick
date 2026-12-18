@@ -1,34 +1,20 @@
 {
   "manifest_version": 3,
-  "name": "Path Opener for Google Chat",
+  "name": "FASTPathClick",
   "version": "1",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAny9kPndpdZHT2Y6C0cr/i5lSPPyb23WqqECGWv+fwVDslysxCEIb7zGYEYMsiZxGB9E2oeFX51OA11KDuPomn1We3eG77ay3Pnrkisp6s/fdEUGdPF3LVgf69tqLVZFTSXwuZqaRGnRuShFiCOh00BLoJOQfL8d22ekIEOzyhaNDLE80wGdte2iRQphVBhrwtFgs3lO9lcdSoTctIFfcFhZocpOgSLLQhyNChTnqr06f1huvfkqEphZ1krZ//+bkjJ+l0Pf8GxCRnPVAQVmNWPKbL6aF7Hhyys67xsR2kU35TwJifLN2s29qXs107vobRMn5k8nYzJR1WloLC29liwIDAQAB",
   "permissions": [
     "nativeMessaging",
-    "storage"
+    "storage",
+    "activeTab",
+    "scripting"
   ],
   "background": {
     "service_worker": "worker.js"
   },
-  "content_scripts": [
-    {
-      "matches": [
-        "https://chat.google.com/*",
-        "https://mail.google.com/chat/*"
-      ],
-      "all_frames": true,
-      "js": [
-        "paths.js",
-        "chat.js"
-      ],
-      "css": [
-        "chat.css"
-      ]
-    }
-  ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Path Opener for Google Chat",
+    "default_title": "FASTPathClick",
     "default_icon": {
       "16": "icon16.png",
       "24": "icon24.png",
@@ -43,5 +29,26 @@
     "32": "icon32.png",
     "48": "icon48.png",
     "128": "icon128.png"
-  }
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "minimum_chrome_version": "102",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.google.com/*",
+        "https://mail.google.com/*"
+      ],
+      "all_frames": true,
+      "js": [
+        "paths.js",
+        "chat.js"
+      ],
+      "css": [
+        "chat.css"
+      ]
+    }
+  ]
 }

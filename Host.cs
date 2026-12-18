@@ -45,7 +45,7 @@ class Host {
    var req=json.Deserialize<Request>(Encoding.UTF8.GetString(reader.ReadBytes(len)));
    var target=Target(req.path,req.openFile);
    if(!target.UseShellExecute || !Regex.IsMatch(Path.GetExtension(target.FileName),@"^\.(exe|com|bat|cmd|ps1|psm1|vbs|vbe|js|jse|wsf|wsh|hta|msi|msp|scr|pif|lnk|url|reg|cpl|msc|application|scf|jar|py|sh)$",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant)
-      || System.Windows.Forms.MessageBox.Show("이 파일은 프로그램을 실행할 수 있습니다. 열까요?\n\n"+target.FileName,"Google Chat Path Opener",System.Windows.Forms.MessageBoxButtons.YesNo,System.Windows.Forms.MessageBoxIcon.Warning,System.Windows.Forms.MessageBoxDefaultButton.Button2)==System.Windows.Forms.DialogResult.Yes)
+      || System.Windows.Forms.MessageBox.Show("이 파일은 프로그램을 실행할 수 있습니다. 열까요?\n\n"+target.FileName,"FASTPathClick",System.Windows.Forms.MessageBoxButtons.YesNo,System.Windows.Forms.MessageBoxIcon.Warning,System.Windows.Forms.MessageBoxDefaultButton.Button2)==System.Windows.Forms.DialogResult.Yes)
     Process.Start(target);
   }catch(System.ComponentModel.Win32Exception){err="기본 앱을 확인하세요. 파일을 열 수 없습니다.";}catch(ArgumentException){err="지원하지 않는 경로입니다.";}
    catch{err="경로를 찾을 수 없습니다. 연결 상태와 접근 권한을 확인하세요.";}

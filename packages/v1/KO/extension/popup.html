@@ -1,31 +1,56 @@
 <!doctype html>
 <html lang="ko">
 <meta charset="utf-8">
-<title>구글챗 경로바로열기</title>
+<title>FASTPathClick</title>
 <style>
-:root{color-scheme:light dark;--ink:#191f28;--muted:#596574;--surface:#fff;--panel:#f4f6f8;--hover:#edf1f4;--track:#a5afbc;--green:#00ac70}
-@media(prefers-color-scheme:dark){:root{--surface:#191c20;--ink:#f4f6f8;--muted:#b6c0cb;--panel:#272c32;--hover:#30363e;--track:#727d88}}
+:root{color-scheme:light dark;--ink:#14291f;--muted:#52645e;--bg:#fff;--soft:#f0f7f3;--accent:#007c52;--border:#dceae3}
+@media(prefers-color-scheme:dark){:root{--ink:#f3f5ff;--muted:#bdc7e0;--bg:#13221c;--soft:#22352c;--accent:#58e4a5;--border:#364c40}}
 *{box-sizing:border-box}
-body{margin:0;width:352px;padding:20px;background:var(--surface);color:var(--ink);font:400 14px/20px "Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all}
-header{display:flex;align-items:center;gap:10px}
-h1{font-size:18px;line-height:26px;letter-spacing:-.045em;margin:0}
-p{margin:8px 0 18px;color:var(--muted)}
-label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:16px;background:var(--panel);cursor:pointer;user-select:none}
-label:hover{background:var(--hover)}
-strong{font-size:16px;line-height:22px}
-small{display:block;font-size:13px;line-height:18px;margin-top:4px;color:var(--muted)}
-input{appearance:none;flex:none;width:42px;height:24px;background:var(--track);padding:3px;border-radius:20px;margin:0;cursor:pointer;transition:background .16s}
-input:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002;transition:transform .16s}
-input:checked{background:var(--green)}
-input:checked:before{transform:translateX(18px)}
-input:focus-visible{outline:2px solid #1584ef;outline-offset:3px}
-input:disabled{opacity:.6}
-@media(prefers-reduced-motion:reduce){input,input:before{transition:none}}
-@media(forced-colors:active){input{appearance:auto}input:before{display:none}}
+body{width:360px;margin:0;padding:18px 20px;color:var(--ink);background:var(--bg);font:14px/1.45 "Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all}
+header,label,li,.row,button{display:flex;align-items:center;gap:10px}
+header{margin-bottom:18px}h1{font-size:19px;letter-spacing:-.6px;margin:0}
+h2{font-size:13px;margin:18px 0 8px;color:var(--muted)}
+b{font-weight:650}small,p{display:block;color:var(--muted);font-size:12px;margin:4px 0}
+label,button{cursor:pointer}button,input{font:inherit;color:inherit}
+button{border:0;background:transparent;padding:8px;border-radius:9px;font-weight:600;justify-content:center}
+button:hover{background:var(--soft)}button:disabled{opacity:.55;cursor:default}
+.card{border-radius:14px;background:var(--soft);padding:14px;justify-content:space-between}
+input[type=checkbox]{flex:none;appearance:none;width:40px;height:24px;border-radius:20px;background:#889c92;margin:0;padding:3px}
+input[type=checkbox]:checked,.primary,.primary:hover{background:#00865a;color:white}
+input[type=checkbox]:before{content:"";display:block;width:18px;height:18px;background:white;border-radius:50%}
+input[type=checkbox]:checked{background:#00ad6b}input:checked:before{transform:translateX(16px)}
+input[type=radio]{accent-color:var(--accent);width:17px;height:17px;margin:0}
+.choice{padding:10px 2px}
+#manage{width:100%;justify-content:space-between;color:var(--accent);padding:12px 0 4px;margin-top:10px;border-top:1px solid var(--border);border-radius:0}
+.primary{width:100%;padding:11px}
+#address{flex:1;min-width:0;border:1px solid var(--border);border-radius:9px;background:var(--soft);padding:10px}
+.row button,li button{color:var(--accent)}
+ul{padding:0;margin:0;max-height:164px;overflow:auto}
+li{justify-content:space-between;border-top:1px solid var(--border);padding:5px 0}
+li{gap:4px;flex-wrap:wrap}li span{flex:1;min-width:100px;font-size:12px}li label{gap:3px;font-size:12px}li input{accent-color:var(--accent);margin:0}li button{padding:6px 3px}li span,#current{overflow-wrap:anywhere}li button{flex:none;font-size:13px}
+#status{color:var(--accent);margin:10px 0 0}
+[hidden],#status:empty{display:none}
 </style>
-<header><img src="icon128.png" width="32" height="32" alt=""><h1>구글챗 경로바로열기</h1></header>
-<p>채팅에 올라온 폴더 경로를 탐색기로 열어요.</p>
-<label><span><strong id="name">파일 바로 열기</strong><small id="hint" aria-live="polite">파일이 있는 폴더를 열어요.</small></span>
-<input type="checkbox" role="switch" id="openFile" aria-labelledby="name" aria-describedby="hint" disabled></label>
-<script src="popup.js"></script>
+<header><img src="icon128.png" alt="" width="36" height="36"><h1>FASTPathClick</h1></header>
+<section id="home">
+<label class="card"><span><b>파일 바로 열기</b><small id="hint"></small></span><input type="checkbox" role="switch" id="openFile"></label>
+<h2>적용 범위</h2>
+<label class="choice"><input type="radio" name="mode" id="all">모든 웹사이트</label>
+<label class="choice"><input type="radio" name="mode" id="some">선택한 웹사이트만</label>
+<button class="primary" id="grant" hidden>전체 사이트 권한 허용</button>
+<label class="card" style="margin-top:12px"><span><b>전체 실시간 감지</b><small id="liveHint"></small></span><input type="checkbox" role="switch" id="liveAll"></label>
+<button id="manage"><span>적용 사이트 관리</span><span id="count"></span></button>
+</section>
+<section id="sites" hidden>
+<header><button id="back" aria-label="뒤로">←</button><b>적용 사이트 관리</b></header>
+<button id="add" class="primary">＋ 현재 사이트 추가</button>
+<p id="current"></p>
+<h2>직접 주소 입력</h2>
+<form class="row"><input id="address" type="text" required placeholder="example.com" aria-label="사이트 주소"><button>추가</button></form>
+<h2 id="registered"></h2><ul></ul>
+<p>실시간을 켜면 새로 추가되거나 수정된 경로도 감지합니다. 전체 실시간 감지를 켜면 적용 범위의 모든 사이트를 계속 검사합니다.</p>
+</section>
+<p role="status" id="status"></p>
+<script src="paths.js"></script><script src="popup.js"></script>
 </html>
+

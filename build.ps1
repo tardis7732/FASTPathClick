@@ -14,9 +14,9 @@ foreach($lang in 'KO','EN'){
    [IO.File]::WriteAllText($file.FullName,$text,[Text.UTF8Encoding]::new($false))
   }
  }
- & $csc /nologo /codepage:65001 /target:winexe "/out:$folder\GoogleChatPathOpener.exe" /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll "$folder\Host.cs"
+ & $csc /nologo /codepage:65001 /target:winexe "/out:$folder\FASTPathClick.exe" /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll "$folder\Host.cs"
  if($LASTEXITCODE){throw 'Helper build failed'}
  Copy-Item "installers\$lang.cmd" "$folder\Install.cmd"
  Copy-Item "docs\$lang.txt" "$folder\README.txt"
- Compress-Archive -Path "$folder\extension","$folder\GoogleChatPathOpener.exe","$folder\host.json","$folder\Install.cmd","$folder\Uninstall.cmd","$folder\README.txt" -DestinationPath "dist\GoogleChatPathOpener-v1-$lang.zip" -Force
+ Compress-Archive -Path "$folder\extension","$folder\FASTPathClick.exe","$folder\host.json","$folder\Install.cmd","$folder\Uninstall.cmd","$folder\README.txt" -DestinationPath "dist\FASTPathClick-v1-$lang.zip" -Force
 }

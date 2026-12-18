@@ -1,3 +1,4 @@
-.googlechatpathopener-path{cursor:pointer!important;color:#155cbb!important;background:rgba(74,147,255,.12);border-radius:3px;text-decoration:none!important}
-.googlechatpathopener-path:hover,.googlechatpathopener-path:focus-visible{background:rgba(74,147,255,.26)}
-@media(prefers-color-scheme:dark){.googlechatpathopener-path{color:#8bbcff!important}}
+.fastpathclick-path{cursor:pointer!important;color:#00734e!important;background:rgba(32,194,117,.12);border-radius:3px;text-decoration:none!important}
+.fastpathclick-path:hover,.fastpathclick-path:focus-visible{background:rgba(32,194,117,.26)}
+@media(prefers-color-scheme:dark){.fastpathclick-path{color:#64efb6!important}}
+

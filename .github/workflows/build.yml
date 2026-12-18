@@ -17,6 +17,8 @@ jobs:
       - shell: pwsh
         run: |
           Get-Item "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
+          node test-scope.cjs
+          if ($LASTEXITCODE) { throw 'Scope test failed' }
           ./build.ps1
           ./package.ps1
       - uses: actions/upload-artifact@v5
@@ -45,4 +47,5 @@ jobs:
             exit 0
           }
           gh release create $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY --verify-tag --generate-notes @(Get-ChildItem *.zip,SHA256.txt -Name)
+
 

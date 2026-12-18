@@ -1,3 +1,3 @@
-# v1
+# FASTPathClick v1
 
-Initial public release with Korean and English packages, folder navigation, UNC confirmation and optional direct opening of all file types through Windows.
+Windows path links, direct file opening, Google Chat and Gmail defaults, optional website access and per-site live detection.
