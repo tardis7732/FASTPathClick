@@ -7,7 +7,6 @@ function paint(value){
  const choice=items.find(item=>item.value===value)||items[0];
  choice.checked=true;
  $('choice').textContent=choice.getAttribute('aria-label');
- $('example').dataset.fpc=choice.value;
 }
 document.querySelector('.options').onchange=async e=>{
  const highlight=e.target.value;
