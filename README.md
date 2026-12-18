@@ -8,23 +8,23 @@ Click a Windows path on a webpage to open it in Explorer. For files, Explorer op
 
 **Local processing · No personal data collection** — The extension and helper process paths on your PC and send no chat content, paths or usage history to the developer. Network shares and associated apps may communicate separately.
 
-## Downloads · v1
+## Downloads · v1.0.0
 
 | Edition | ZIP | Browse | Setup |
 |---|---|---|---|
-| 한국어 | [KO ZIP](https://github.com/tardis7732/FASTPathClick/releases/download/v1/FASTPathClick-v1-KO.zip) | [packages/KO](https://github.com/tardis7732/FASTPathClick/tree/main/packages/v1/KO) | [KO.txt](https://github.com/tardis7732/FASTPathClick/blob/main/docs/KO.txt) |
-| English | [EN ZIP](https://github.com/tardis7732/FASTPathClick/releases/download/v1/FASTPathClick-v1-EN.zip) | [packages/EN](https://github.com/tardis7732/FASTPathClick/tree/main/packages/v1/EN) | [EN.txt](https://github.com/tardis7732/FASTPathClick/blob/main/docs/EN.txt) |
-| Source | [GitHub-Source.zip](https://github.com/tardis7732/FASTPathClick/releases/download/v1/GitHub-Source.zip) | [main](https://github.com/tardis7732/FASTPathClick/tree/main) | [build.ps1](https://github.com/tardis7732/FASTPathClick/blob/main/build.ps1) |
+| 한국어 | [KO ZIP](https://github.com/tardis7732/FASTPathClick/releases/download/v1.0.0/FASTPathClick-v1.0.0-KO.zip) | [packages/KO](https://github.com/tardis7732/FASTPathClick/tree/main/packages/v1.0.0/KO) | [KO.txt](https://github.com/tardis7732/FASTPathClick/blob/main/docs/KO.txt) |
+| English | [EN ZIP](https://github.com/tardis7732/FASTPathClick/releases/download/v1.0.0/FASTPathClick-v1.0.0-EN.zip) | [packages/EN](https://github.com/tardis7732/FASTPathClick/tree/main/packages/v1.0.0/EN) | [EN.txt](https://github.com/tardis7732/FASTPathClick/blob/main/docs/EN.txt) |
+| Source | [GitHub-Source.zip](https://github.com/tardis7732/FASTPathClick/releases/download/v1.0.0/GitHub-Source.zip) | [main](https://github.com/tardis7732/FASTPathClick/tree/main) | [build.ps1](https://github.com/tardis7732/FASTPathClick/blob/main/build.ps1) |
 
-[GitHub-Source.zip.p7s](https://github.com/tardis7732/FASTPathClick/releases/download/v1/GitHub-Source.zip.p7s) · [Latest release](https://github.com/tardis7732/FASTPathClick/releases/latest) · [SHA256.txt](https://github.com/tardis7732/FASTPathClick/releases/download/v1/SHA256.txt) · [C#](https://github.com/tardis7732/FASTPathClick/blob/main/Host.cs) · [Chrome](https://github.com/tardis7732/FASTPathClick/tree/main/extension) · [Install](https://github.com/tardis7732/FASTPathClick/tree/main/installers) · [Uninstall](https://github.com/tardis7732/FASTPathClick/blob/main/Uninstall.cmd)
+[GitHub-Source.zip.p7s](https://github.com/tardis7732/FASTPathClick/releases/download/v1.0.0/GitHub-Source.zip.p7s) · [Latest release](https://github.com/tardis7732/FASTPathClick/releases/latest) · [SHA256.txt](https://github.com/tardis7732/FASTPathClick/releases/download/v1.0.0/SHA256.txt) · [C#](https://github.com/tardis7732/FASTPathClick/blob/main/Host.cs) · [Chrome](https://github.com/tardis7732/FASTPathClick/tree/main/extension) · [Install](https://github.com/tardis7732/FASTPathClick/tree/main/installers) · [Uninstall](https://github.com/tardis7732/FASTPathClick/blob/main/Uninstall.cmd)
 
 <img src="docs/en.png" width="320" alt="FASTPathClick"> <img src="docs/sites-en.png" width="320" alt="Sites">
 
 ## Installation
 
-Requires Windows x64, Chrome and .NET Framework. **Install.cmd alone is insufficient.**
+Requires Windows x64, Chrome and .NET Framework 4.6.2 or later. **Install.cmd alone is insufficient.**
 
-1. Release binaries use a self-signed Local Test certificate without public trust. CI builds are unsigned. Compare `Get-FileHash .\FASTPathClick-v1-EN.zip` in PowerShell with SHA256.txt. A standalone installer was previously quarantined for an unknown reason. Stop if security software flags a file.
+1. Release binaries use a self-signed Local Test certificate without public trust. CI builds are unsigned. Compare `Get-FileHash .\FASTPathClick-v1.0.0-EN.zip` in PowerShell with SHA256.txt. A standalone installer was previously quarantined for an unknown reason. Stop if security software flags a file.
 2. Extract the entire ZIP and run `Install.cmd` as a standard user.
 3. Enable Developer mode at `chrome://extensions`, choose **Load unpacked**, select `%LOCALAPPDATA%\FASTPathClick\extension` and refresh the page.
 
@@ -42,7 +42,7 @@ Use **Manage sites** to add the current site, enter an address, remove a site or
 
 ## Usage and limits
 
-Enable **Open files directly** in the popup to open any file type through Windows. Files may require an associated app. Common executable and script types prompt before opening. Other files may also run code. UNC shares prompt before connecting. Only open trusted paths. Paths of 260 characters or more are rejected. Formatting that splits a path can prevent detection.
+Enable **Open files directly** in the popup to open any file type through Windows. Files may require an associated app. Common executable and script types prompt before opening. Other files may also run code. UNC shares prompt before connecting. Only open trusted paths. Long paths are attempted, subject to Windows and application support. Formatting that splits a path can prevent detection.
 
 ```text
 C:\Projects\Shots
@@ -68,7 +68,7 @@ Run from the source root on Windows with the 64-bit .NET Framework C# compiler i
 - `extension/` · Chrome MV3
 - `Host.cs`, `host.json` · Native Messaging
 - `en.json`, `installers/`, `docs/` · Translations, installers and guides
-- `packages/v1/` · Unpacked builds in the repository only
+- `packages/v1.0.0/` · Unpacked builds in the repository only
 
 ## FAQ
 

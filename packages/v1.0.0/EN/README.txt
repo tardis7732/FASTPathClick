@@ -1,4 +1,4 @@
-FASTPathClick v1 | Windows x64 + Chrome
+FASTPathClick v1.0.0 | Windows x64 + Chrome
 Extract the entire ZIP and run Install.cmd as a regular user.
 Go to chrome://extensions and turn on Developer mode.
 Click Load unpacked and select this folder:

@@ -37,5 +37,6 @@
   "허용": "Allow",
   "추가": "Add",
   "실시간 설정을 저장했습니다.": "Live setting saved.",
-  "실시간": "Live"
+  "실시간": "Live",
+  "Windows 또는 연결 앱에서 이 길이의 경로를 열 수 없습니다.": "Windows or the associated app cannot open a path this long."
 }

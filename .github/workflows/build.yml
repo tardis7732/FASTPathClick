@@ -20,6 +20,7 @@ jobs:
           node test-scope.cjs
           if ($LASTEXITCODE) { throw 'Scope test failed' }
           ./build.ps1
+          ./test-long.ps1
           ./package.ps1
       - uses: actions/upload-artifact@v5
         with:
@@ -47,5 +48,6 @@ jobs:
             exit 0
           }
           gh release create $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY --verify-tag --generate-notes @(Get-ChildItem *.zip,SHA256.txt -Name)
+
 
 

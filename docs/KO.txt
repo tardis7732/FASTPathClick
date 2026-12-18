@@ -1,4 +1,4 @@
-FASTPathClick v1 | Windows 64비트 · Chrome
+FASTPathClick v1.0.0 | Windows 64비트 · Chrome
 압축을 모두 풀고 Install.cmd를 일반 사용자로 실행하세요.
 Chrome 주소창에 chrome://extensions 를 입력하고 개발자 모드를 켜세요.
 ‘압축해제된 확장 프로그램을 로드합니다’를 누르고 이 폴더를 선택하세요.

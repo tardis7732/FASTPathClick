@@ -8,23 +8,23 @@
 
 **로컬 처리 · 개인정보 수집 없음** — 이 확장 프로그램과 도우미는 PC에서 경로를 처리하며 채팅 내용, 파일 경로, 사용 기록을 개발자에게 보내지 않습니다. 네트워크 공유와 연결 앱의 통신은 별개입니다.
 
-## 다운로드 · v1
+## 다운로드 · v1.0.0
 
 | 언어 | ZIP | 파일 보기 | 설치 |
 |---|---|---|---|
-| 한국어 | [KO ZIP](https://github.com/tardis7732/FASTPathClick/releases/download/v1/FASTPathClick-v1-KO.zip) | [packages/KO](https://github.com/tardis7732/FASTPathClick/tree/main/packages/v1/KO) | [KO.txt](https://github.com/tardis7732/FASTPathClick/blob/main/docs/KO.txt) |
-| English | [EN ZIP](https://github.com/tardis7732/FASTPathClick/releases/download/v1/FASTPathClick-v1-EN.zip) | [packages/EN](https://github.com/tardis7732/FASTPathClick/tree/main/packages/v1/EN) | [EN.txt](https://github.com/tardis7732/FASTPathClick/blob/main/docs/EN.txt) |
-| 소스 | [GitHub-Source.zip](https://github.com/tardis7732/FASTPathClick/releases/download/v1/GitHub-Source.zip) | [main](https://github.com/tardis7732/FASTPathClick/tree/main) | [build.ps1](https://github.com/tardis7732/FASTPathClick/blob/main/build.ps1) |
+| 한국어 | [KO ZIP](https://github.com/tardis7732/FASTPathClick/releases/download/v1.0.0/FASTPathClick-v1.0.0-KO.zip) | [packages/KO](https://github.com/tardis7732/FASTPathClick/tree/main/packages/v1.0.0/KO) | [KO.txt](https://github.com/tardis7732/FASTPathClick/blob/main/docs/KO.txt) |
+| English | [EN ZIP](https://github.com/tardis7732/FASTPathClick/releases/download/v1.0.0/FASTPathClick-v1.0.0-EN.zip) | [packages/EN](https://github.com/tardis7732/FASTPathClick/tree/main/packages/v1.0.0/EN) | [EN.txt](https://github.com/tardis7732/FASTPathClick/blob/main/docs/EN.txt) |
+| 소스 | [GitHub-Source.zip](https://github.com/tardis7732/FASTPathClick/releases/download/v1.0.0/GitHub-Source.zip) | [main](https://github.com/tardis7732/FASTPathClick/tree/main) | [build.ps1](https://github.com/tardis7732/FASTPathClick/blob/main/build.ps1) |
 
-[GitHub-Source.zip.p7s](https://github.com/tardis7732/FASTPathClick/releases/download/v1/GitHub-Source.zip.p7s) · [Latest release](https://github.com/tardis7732/FASTPathClick/releases/latest) · [SHA256.txt](https://github.com/tardis7732/FASTPathClick/releases/download/v1/SHA256.txt) · [C#](https://github.com/tardis7732/FASTPathClick/blob/main/Host.cs) · [Chrome](https://github.com/tardis7732/FASTPathClick/tree/main/extension) · [Install](https://github.com/tardis7732/FASTPathClick/tree/main/installers) · [Uninstall](https://github.com/tardis7732/FASTPathClick/blob/main/Uninstall.cmd)
+[GitHub-Source.zip.p7s](https://github.com/tardis7732/FASTPathClick/releases/download/v1.0.0/GitHub-Source.zip.p7s) · [Latest release](https://github.com/tardis7732/FASTPathClick/releases/latest) · [SHA256.txt](https://github.com/tardis7732/FASTPathClick/releases/download/v1.0.0/SHA256.txt) · [C#](https://github.com/tardis7732/FASTPathClick/blob/main/Host.cs) · [Chrome](https://github.com/tardis7732/FASTPathClick/tree/main/extension) · [Install](https://github.com/tardis7732/FASTPathClick/tree/main/installers) · [Uninstall](https://github.com/tardis7732/FASTPathClick/blob/main/Uninstall.cmd)
 
 <img src="docs/ko.png" width="320" alt="FASTPathClick"> <img src="docs/sites-ko.png" width="320" alt="Sites">
 
 ## 설치
 
-Windows x64, Chrome, .NET Framework가 필요합니다. **Install.cmd만으로는 설치할 수 없습니다.**
+Windows x64, Chrome, .NET Framework 4.6.2 이상이 필요합니다. **Install.cmd만으로는 설치할 수 없습니다.**
 
-1. 배포 실행 파일은 Local Test 자체 서명이며 공인 서명이 아닙니다. 자동 빌드는 미서명입니다. PowerShell에서 `Get-FileHash .\FASTPathClick-v1-KO.zip` 결과를 SHA256.txt와 비교하세요. 과거 별도 설치 파일이 격리된 원인은 미확인입니다. 보안 경고가 뜨면 중단하세요.
+1. 배포 실행 파일은 Local Test 자체 서명이며 공인 서명이 아닙니다. 자동 빌드는 미서명입니다. PowerShell에서 `Get-FileHash .\FASTPathClick-v1.0.0-KO.zip` 결과를 SHA256.txt와 비교하세요. 과거 별도 설치 파일이 격리된 원인은 미확인입니다. 보안 경고가 뜨면 중단하세요.
 2. ZIP 전체를 풀고 일반 사용자로 `Install.cmd`를 실행하세요.
 3. `chrome://extensions`에서 개발자 모드를 켜고 **압축해제된 확장 프로그램을 로드합니다**로 `%LOCALAPPDATA%\FASTPathClick\extension`을 선택한 뒤 페이지를 새로고침하세요.
 
@@ -42,7 +42,7 @@ Windows x64, Chrome, .NET Framework가 필요합니다. **Install.cmd만으로�
 
 ## 사용법과 제한
 
-팝업에서 **파일 바로 열기**를 켜면 확장자 제한 없이 Windows에 열기를 요청합니다. 기본 앱이 없으면 열리지 않을 수 있습니다. 일부 실행 파일과 스크립트는 열기 전에 확인창이 뜹니다. 다른 형식도 코드를 실행할 수 있으니 주의하세요. UNC 공유는 연결 전에 확인을 요청합니다. 신뢰하는 경로만 여세요. 260자 이상은 지원하지 않으며 서식으로 나뉜 경로는 인식하지 못할 수 있습니다.
+팝업에서 **파일 바로 열기**를 켜면 확장자 제한 없이 Windows에 열기를 요청합니다. 기본 앱이 없으면 열리지 않을 수 있습니다. 일부 실행 파일과 스크립트는 열기 전에 확인창이 뜹니다. 다른 형식도 코드를 실행할 수 있으니 주의하세요. UNC 공유는 연결 전에 확인을 요청합니다. 신뢰하는 경로만 여세요. 긴 경로도 열기를 시도합니다. Windows나 연결 앱에 따라 열리지 않을 수 있으며 서식으로 나뉜 경로는 인식하지 못할 수 있습니다.
 
 ```text
 C:\Projects\Shots
@@ -68,7 +68,7 @@ Windows에서 .NET Framework 64비트 C# 컴파일러가 설치된 환경으로 
 - `extension/` · Chrome MV3
 - `Host.cs`, `host.json` · Native Messaging
 - `en.json`, `installers/`, `docs/` · 번역, 설치 스크립트, 안내서
-- `packages/v1/` · 저장소에만 포함된 완성본
+- `packages/v1.0.0/` · 저장소에만 포함된 완성본
 
 ## FAQ
 

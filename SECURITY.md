@@ -1,6 +1,6 @@
 # Security and code signing
 
-v1 distributes the rebuilt binaries with a self-signed FASTPathClick Local Test certificate. Publisher trust is unverified. No private key is included. Builds from source are unsigned. Compare SHA-256 values with the release before installing. Checksums alone cannot authenticate a publisher.
+v1.0.0 distributes the rebuilt binaries with a self-signed FASTPathClick Local Test certificate. Publisher trust is unverified. No private key is included. Builds from source are unsigned. Compare SHA-256 values with the release before installing. Checksums alone cannot authenticate a publisher.
 
 The original project notes report a quarantine of a standalone installer during testing. The cause remains unknown. Stop if security software flags a file. Keep protections enabled.
 

@@ -5,4 +5,4 @@ dist/
 Thumbs.db
 Desktop.ini
 
-!packages/v1/*/FASTPathClick.exe
+!packages/v1.0.0/*/FASTPathClick.exe
