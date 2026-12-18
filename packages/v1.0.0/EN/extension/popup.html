@@ -3,54 +3,77 @@
 <meta charset="utf-8">
 <title>FASTPathClick</title>
 <style>
-:root{color-scheme:light dark;--ink:#14291f;--muted:#52645e;--bg:#fff;--soft:#f0f7f3;--accent:#007c52;--border:#dceae3}
-@media(prefers-color-scheme:dark){:root{--ink:#f3f5ff;--muted:#bdc7e0;--bg:#13221c;--soft:#22352c;--accent:#58e4a5;--border:#364c40}}
+:root{color-scheme:light dark;--bg:#fff;--ink:#191f28;--text:#333d4b;--sub:#687482;--line:#edf0f3;--soft:#f2f4f6;--blue:#3182f6;--active:#1768d9;--off:#c8cfd8}
+@media(prefers-color-scheme:dark){:root{--bg:#17181b;--ink:#f9fafb;--text:#e5e8eb;--sub:#aeb6c1;--line:#32353b;--soft:#282b31;--active:#76afff;--off:#555e6b}}
 *{box-sizing:border-box}
-body{width:360px;margin:0;padding:18px 20px;color:var(--ink);background:var(--bg);font:14px/1.45 "Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all}
-header,label,li,.row,button{display:flex;align-items:center;gap:10px}
-header{margin-bottom:18px}h1{font-size:19px;letter-spacing:-.6px;margin:0}
-h2{font-size:13px;margin:18px 0 8px;color:var(--muted)}
-b{font-weight:650}small,p{display:block;color:var(--muted);font-size:12px;margin:4px 0}
-label,button{cursor:pointer}button,input{font:inherit;color:inherit}
-button{border:0;background:transparent;padding:8px;border-radius:9px;font-weight:600;justify-content:center}
-button:hover{background:var(--soft)}button:disabled{opacity:.55;cursor:default}
-.card{border-radius:14px;background:var(--soft);padding:14px;justify-content:space-between}
-input[type=checkbox]{flex:none;appearance:none;width:40px;height:24px;border-radius:20px;background:#889c92;margin:0;padding:3px}
-input[type=checkbox]:checked,.primary,.primary:hover{background:#00865a;color:white}
-input[type=checkbox]:before{content:"";display:block;width:18px;height:18px;background:white;border-radius:50%}
-input[type=checkbox]:checked{background:#00ad6b}input:checked:before{transform:translateX(16px)}
-input[type=radio]{accent-color:var(--accent);width:17px;height:17px;margin:0}
-.choice{padding:10px 2px}
-#manage{width:100%;justify-content:space-between;color:var(--accent);padding:12px 0 4px;margin-top:10px;border-top:1px solid var(--border);border-radius:0}
-.primary{width:100%;padding:11px}
-#address{flex:1;min-width:0;border:1px solid var(--border);border-radius:9px;background:var(--soft);padding:10px}
-.row button,li button{color:var(--accent)}
-ul{padding:0;margin:0;max-height:164px;overflow:auto}
-li{justify-content:space-between;border-top:1px solid var(--border);padding:5px 0}
-li{gap:4px;flex-wrap:wrap}li span{flex:1;min-width:100px;font-size:12px}li label{gap:3px;font-size:12px}li input{accent-color:var(--accent);margin:0}li button{padding:6px 3px}li span,#current{overflow-wrap:anywhere}li button{flex:none;font-size:13px}
-#status{color:var(--accent);margin:10px 0 0}
+body{width:368px;margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Pretendard,"Segoe UI","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all}
+header,nav,button,label,.row,.columns,li{display:flex;align-items:center}
+header{padding:18px 21px 10px;gap:9px}
+h1{margin:0;font:700 18px/24px "Segoe UI",sans-serif;letter-spacing:-.6px}
+button,input{font:inherit;letter-spacing:inherit;color:inherit}
+button,label,input[type=checkbox]{cursor:pointer}
+button{justify-content:center;border:0;background:none;font-weight:600;padding:0;border-radius:10px}
+button:hover{background:var(--soft)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+nav{padding:0 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+nav button{flex:1;height:44px;position:relative;font-size:15px;border-radius:0;color:var(--sub)}
+nav button[aria-selected=true]{color:var(--ink);font-weight:700}
+nav button[aria-selected=true]:after{position:absolute;bottom:-1px;left:0;right:0;content:"";height:2px;background:var(--blue);border-radius:2px}
+#count{font-size:13px;color:var(--active);margin-left:6px;font-variant-numeric:tabular-nums}
+section{padding:0 20px 10px}
+#home>label{gap:13px;min-height:79px;padding:15px 0}
+#home>label~label{border-top:1px solid var(--line)}
+svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;color:var(--sub)}
+#home label>span{flex:1}
+b{font-size:15px;color:var(--text);font-weight:650}
+small,p{display:block;font-size:12.5px;line-height:18px;color:var(--sub);margin:4px 0 0}
+input[type=checkbox]{flex:none;appearance:none;width:42px;height:25px;background:var(--off);border-radius:15px;margin:0;padding:3px;transition:background .16s}
+input[type=checkbox]:before{content:"";display:block;background:#fff;height:19px;width:19px;border-radius:50%;box-shadow:0 1px 3px #0002;transition:transform .16s}
+input:checked[type=checkbox]{background:var(--blue)}
+input:checked:before{transform:translateX(17px)}
+#sites{padding-top:17px}
+.row{gap:8px}
+#current{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);font-weight:600;letter-spacing:0}
+.primary{padding:0 13px;min-height:36px;color:white;background:var(--blue);font-size:13px}
+.primary:hover{background:#1b64da}
+.primary:disabled{color:var(--sub);background:var(--soft);cursor:default}
+#grant{width:100%;margin-bottom:12px}
+form{margin:12px 0 20px}
+#address{background:var(--soft);width:0;flex:1;height:40px;border:none;border-radius:10px;padding:0 12px}
+form button{height:40px;padding:0 15px;background:var(--soft);color:var(--active)}
+.columns,li{display:grid;grid-template-columns:minmax(0,1fr) 66px 34px;column-gap:4px}
+.columns{font-size:12px;font-weight:600;color:var(--sub);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.columns span:not(:first-child){text-align:center}
+ul{list-style:none;padding:0;margin:0;max-height:208px;overflow:auto;scrollbar-width:thin}
+li{min-height:51px;border-bottom:1px solid var(--line)}
+li>span{min-width:0;overflow-wrap:anywhere;font-weight:500;letter-spacing:0;color:var(--text);padding:7px 0}
+li label{justify-content:center;height:46px}
+li button{height:32px;color:var(--sub);font-size:12px}
+li button svg{width:17px;height:17px}
+li button:hover svg{color:#e64c53}
+li span button{display:inline-flex;color:var(--active);height:22px;margin-left:6px}
+#note{padding:8px 0 4px}
+#status{margin:0;padding:10px 20px;background:var(--soft);color:var(--text)}
 [hidden],#status:empty{display:none}
+@media(prefers-reduced-motion:reduce){*,:before{transition:none!important}}
 </style>
-<header><img src="icon128.png" alt="" width="36" height="36"><h1>FASTPathClick</h1></header>
-<section id="home">
-<label class="card"><span><b>Open files directly</b><small id="hint"></small></span><input type="checkbox" role="switch" id="openFile"></label>
-<h2>Site access</h2>
-<label class="choice"><input type="radio" name="mode" id="all">All websites</label>
-<label class="choice"><input type="radio" name="mode" id="some">Selected sites only</label>
-<button class="primary" id="grant" hidden>Allow access to all sites</button>
-<label class="card" style="margin-top:12px"><span><b>Live on all sites</b><small id="liveHint"></small></span><input type="checkbox" role="switch" id="liveAll"></label>
-<button id="manage"><span>Manage sites</span><span id="count"></span></button>
+<header><img src="icon128.png" width="28" height="28" alt=""><h1>FASTPathClick</h1></header>
+<nav role="tablist" aria-label="FASTPathClick">
+<button id="back" role="tab" aria-selected="true" aria-controls="home">Settings</button>
+<button id="manage" role="tab" aria-selected="false" aria-controls="sites" tabindex="-1">Sites<span id="count"></span></button>
+</nav>
+<section id="home" role="tabpanel" aria-labelledby="back">
+<label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span><b>All websites</b><small id="scopeHint"></small></span><input id="all" type="checkbox" role="switch"></label>
+<button id="grant" class="primary" hidden>Allow access to all sites</button>
+<label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><span><b>Live on all sites</b><small id="liveHint"></small></span><input type="checkbox" role="switch" id="liveAll"></label>
+<label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-8M14 3h7v7M21 3 10 14"/></svg><span><b>Open files directly</b><small id="hint"></small></span><input type="checkbox" role="switch" id="openFile"></label>
 </section>
-<section id="sites" hidden>
-<header><button id="back" aria-label="Back">←</button><b>Manage sites</b></header>
-<button id="add" class="primary">＋ Add current site</button>
-<p id="current"></p>
-<h2>Enter a site</h2>
-<form class="row"><input id="address" type="text" required placeholder="example.com" aria-label="Site address"><button>Add</button></form>
-<h2 id="registered"></h2><ul></ul>
-<p>Live detects new and edited paths. Live on all sites overrides individual checks within your selected scope.</p>
+<section id="sites" role="tabpanel" aria-labelledby="manage" hidden>
+<div class="row"><span id="current"></span><button id="add" class="primary">Add current site</button></div>
+<form class="row"><input id="address" required placeholder="Enter a domain or URL" aria-label="Site address"><button>Add</button></form>
+<div class="columns"><span>Saved sites</span><span>Live</span><span>Delete</span></div>
+<ul></ul><p id="note"></p>
 </section>
 <p role="status" id="status"></p>
 <script src="paths.js"></script><script src="popup.js"></script>
 </html>
-
