@@ -11,7 +11,7 @@ async function render(){
  $('liveHint').textContent=s.liveAll?'Monitor all sites in scope.':'Only sites with Live enabled.';
  $('all').checked=s.everywhere;
  $('scopeHint').textContent=s.everywhere?'Find paths on all sites.':'Only scan saved sites.';
- $('note').textContent=s.liveAll?'Turn off Live on all sites to use individual switches.':'Live detects paths as they appear.';
+ $('note').textContent=s.liveAll?'Turn off Live on all sites to use individual switches. Frequently updated pages may slow down.':'Live detects new paths as they appear. Frequently updated pages may slow down.';
  $('grant').hidden=!s.everywhere||broad.every(x=>grants.includes(x));
  $('count').textContent=s.sites.length;
  $('current').textContent=current.replace(/^https:\/\//,'')||'This page cannot be added.';

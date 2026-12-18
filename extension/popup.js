@@ -11,7 +11,7 @@ async function render(){
  $('liveHint').textContent=s.liveAll?'적용 중인 모든 사이트를 계속 감지해요.':'실시간을 켠 사이트만 계속 감지해요.';
  $('all').checked=s.everywhere;
  $('scopeHint').textContent=s.everywhere?'모든 사이트에서 경로를 찾아요.':'등록한 사이트에서만 경로를 찾아요.';
- $('note').textContent=s.liveAll?'전체 실시간 감지가 켜져 있어요. 끄면 개별 설정이 적용돼요.':'실시간 감지를 켜면 새로 올라온 경로도 찾아요.';
+ $('note').textContent=s.liveAll?'전체 실시간 감지를 끄면 개별 설정이 적용돼요. 내용이 자주 바뀌는 페이지는 느려질 수 있어요.':'새 경로를 실시간으로 찾아요. 내용이 자주 바뀌는 페이지는 느려질 수 있어요.';
  $('grant').hidden=!s.everywhere||broad.every(x=>grants.includes(x));
  $('count').textContent=s.sites.length;
  $('current').textContent=current.replace(/^https:\/\//,'')||'이 페이지는 등록할 수 없습니다.';
