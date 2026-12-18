@@ -22,7 +22,7 @@ Google Chat에 올라온 Windows 폴더를 클릭해 탐색기로 엽니다. 파
 
 Windows x64, Chrome, .NET Framework가 필요합니다. **Install.cmd만으로는 설치할 수 없습니다.**
 
-1. 미서명 배포본입니다. PowerShell에서 `Get-FileHash .\GoogleChatPathOpener-v1-KO.zip` 결과를 SHA256.txt와 비교하세요. 과거 별도 설치 파일이 격리된 원인은 미확인입니다. 보안 경고가 뜨면 중단하세요.
+1. 원본 실행 파일은 Local Test 자체 서명이며 공인 서명이 아닙니다. 자동 빌드는 미서명입니다. PowerShell에서 `Get-FileHash .\GoogleChatPathOpener-v1-KO.zip` 결과를 SHA256.txt와 비교하세요. 과거 별도 설치 파일이 격리된 원인은 미확인입니다. 보안 경고가 뜨면 중단하세요.
 2. ZIP 전체를 풀고 일반 사용자로 `Install.cmd`를 실행하세요.
 3. `chrome://extensions`에서 개발자 모드를 켜고 **압축해제된 확장 프로그램을 로드합니다**로 `%LOCALAPPDATA%\VfxChatFolders\extension`을 선택한 뒤 채팅을 새로고침하세요.
 
@@ -71,3 +71,4 @@ Windows에서 .NET Framework 64비트 C# 컴파일러가 설치된 환경으로 
 [MIT License](LICENSE) · [Code signing policy & security](SECURITY.md) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md)
 
 Google과 제휴하지 않은 독립 프로젝트입니다.
+

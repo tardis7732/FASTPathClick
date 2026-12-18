@@ -22,7 +22,7 @@ Click a Windows path in Google Chat to open it in Explorer. For files, Explorer 
 
 Requires Windows x64, Chrome and .NET Framework. **Install.cmd alone is insufficient.**
 
-1. These builds are unsigned. Compare `Get-FileHash .\GoogleChatPathOpener-v1-EN.zip` in PowerShell with SHA256.txt. A standalone installer was previously quarantined for an unknown reason. Stop if security software flags a file.
+1. Original binaries use a self-signed Local Test certificate without public trust. CI builds are unsigned. Compare `Get-FileHash .\GoogleChatPathOpener-v1-EN.zip` in PowerShell with SHA256.txt. A standalone installer was previously quarantined for an unknown reason. Stop if security software flags a file.
 2. Extract the entire ZIP and run `Install.cmd` as a standard user.
 3. Enable Developer mode at `chrome://extensions`, choose **Load unpacked**, select `%LOCALAPPDATA%\VfxChatFolders\extension` and refresh Chat.
 
@@ -71,3 +71,4 @@ Run from the source root on Windows with the 64-bit .NET Framework C# compiler i
 [MIT License](LICENSE) · [Code signing policy & security](SECURITY.md) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project unaffiliated with Google.
+
