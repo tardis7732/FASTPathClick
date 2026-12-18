@@ -26,9 +26,9 @@ Requires Windows x64, Chrome and .NET Framework. **Install.cmd alone is insuffic
 
 1. Release binaries use a self-signed Local Test certificate without public trust. CI builds are unsigned. Compare `Get-FileHash .\GoogleChatPathOpener-v1-EN.zip` in PowerShell with SHA256.txt. A standalone installer was previously quarantined for an unknown reason. Stop if security software flags a file.
 2. Extract the entire ZIP and run `Install.cmd` as a standard user.
-3. Enable Developer mode at `chrome://extensions`, choose **Load unpacked**, select `%LOCALAPPDATA%\VfxChatFolders\extension` and refresh Chat.
+3. Enable Developer mode at `chrome://extensions`, choose **Load unpacked**, select `%LOCALAPPDATA%\GoogleChatPathOpener\extension` and refresh Chat.
 
-**Update or switch languages** by installing the new package and reloading the extension and Chat. Both editions share an ID and installation directory, so one replaces the other.
+If the install path changed, load the new folder in Chrome. Reloading alone keeps the old path. **Update or switch languages** by installing the new package and reloading the extension and Chat. Both editions share an ID and installation directory, so one replaces the other.
 
 **Uninstall** by removing the extension from Chrome and running the package’s `Uninstall.cmd`.
 

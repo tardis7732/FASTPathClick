@@ -2,8 +2,8 @@ Path Opener for Google Chat v1 | Windows x64 + Chrome
 Extract the entire ZIP and run Install.cmd as a regular user.
 Go to chrome://extensions and turn on Developer mode.
 Click Load unpacked and select this folder:
-%LOCALAPPDATA%\VfxChatFolders\extension
-If already installed, click Reload on the extension. Refresh your Google Chat tab.
+%LOCALAPPDATA%\GoogleChatPathOpener\extension
+If the installation path changed, load the new folder. Otherwise reload the extension. Refresh your Google Chat tab.
 
 Click a folder path to open File Explorer. File paths open their containing folder by default.
 Turn on Open files directly in the popup to open any file type through Windows. Executables and scripts can run code.

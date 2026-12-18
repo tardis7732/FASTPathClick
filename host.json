@@ -1,7 +1,7 @@
 {
-  "name": "kr.vfx.chatfolders",
-  "description": "Open VFX directories",
-  "path": "ChatFolders.exe",
+  "name": "googlechatpathopener",
+  "description": "Open Windows paths from Google Chat",
+  "path": "GoogleChatPathOpener.exe",
   "type": "stdio",
   "allowed_origins": [
     "chrome-extension://cpodohamdfoladgbhgfgembdohnonhnp/"

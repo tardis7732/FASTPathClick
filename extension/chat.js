@@ -1,7 +1,7 @@
 (async()=>{
  let settings=await chrome.storage.local.get(defaults);
  const links=new WeakMap();
- const cls='vfx-folder-path';
+ const cls='googlechatpathopener-path';
  function convert(node){
   const el=node.parentElement;
   if(!el||el.isContentEditable||el.closest('script,style,input,textarea,button,[role=textbox],.'+cls)||!/[\\/]/.test(node.data))return;

@@ -26,9 +26,9 @@ Windows x64, Chrome, .NET Framework가 필요합니다. **Install.cmd만으로�
 
 1. 배포 실행 파일은 Local Test 자체 서명이며 공인 서명이 아닙니다. 자동 빌드는 미서명입니다. PowerShell에서 `Get-FileHash .\GoogleChatPathOpener-v1-KO.zip` 결과를 SHA256.txt와 비교하세요. 과거 별도 설치 파일이 격리된 원인은 미확인입니다. 보안 경고가 뜨면 중단하세요.
 2. ZIP 전체를 풀고 일반 사용자로 `Install.cmd`를 실행하세요.
-3. `chrome://extensions`에서 개발자 모드를 켜고 **압축해제된 확장 프로그램을 로드합니다**로 `%LOCALAPPDATA%\VfxChatFolders\extension`을 선택한 뒤 채팅을 새로고침하세요.
+3. `chrome://extensions`에서 개발자 모드를 켜고 **압축해제된 확장 프로그램을 로드합니다**로 `%LOCALAPPDATA%\GoogleChatPathOpener\extension`을 선택한 뒤 채팅을 새로고침하세요.
 
-**업데이트 및 언어 변경** 시 새 패키지를 설치하고 확장 프로그램과 채팅을 새로고침하세요. 두 언어판은 설치 위치와 ID가 같아 서로 교체됩니다.
+설치 경로가 변경된 경우 새 폴더를 Chrome에 다시 등록하세요. 새로고침만으로는 경로가 바뀌지 않습니다. **업데이트 및 언어 변경** 시 새 패키지를 설치하고 확장 프로그램과 채팅을 새로고침하세요. 두 언어판은 설치 위치와 ID가 같아 서로 교체됩니다.
 
 **삭제** 시 Chrome에서 확장 프로그램을 제거하고 패키지의 `Uninstall.cmd`를 실행하세요.
 
