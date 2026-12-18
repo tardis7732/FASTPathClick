@@ -1,0 +1,9 @@
+{
+  "name": "kr.vfx.chatfolders",
+  "description": "Open VFX directories",
+  "path": "ChatFolders.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://cpodohamdfoladgbhgfgembdohnonhnp/"
+  ]
+}

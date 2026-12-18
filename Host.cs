@@ -1,0 +1,54 @@
+using System;
+using System.IO;
+using System.Diagnostics;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Web.Script.Serialization;
+class Host {
+ public class Request { public string path {get;set;} public bool openFile {get;set;} }
+ public static bool Valid(string p){
+  if(String.IsNullOrEmpty(p)||p.Length>259)return false;
+  bool unc=p.StartsWith(@"\\");
+  if(unc?!Regex.IsMatch(p,@"^\\\\[\w가-힣][\w가-힣.-]*\\[^\\]+"):!Regex.IsMatch(p,@"^[a-zA-Z]:\\"))return false;
+  string tail=p.Substring(unc?2:3).TrimEnd('\\');
+  if(Regex.IsMatch(tail,@"[/:*?""<>|\p{Cc}\p{Cf}]"))return false;
+  if(tail.Length>0)foreach(string part in tail.Split('\\')){
+   if(part.Length==0||part.EndsWith(".")||part.EndsWith(" ")||Regex.IsMatch(part,@"^(CON|PRN|AUX|NUL|COM\d|LPT\d)(\.|$)",RegexOptions.IgnoreCase))return false;
+  }
+  return String.Equals(Path.GetFullPath(p),p,StringComparison.OrdinalIgnoreCase);
+ }
+ public static ProcessStartInfo Target(string p,bool openFile){
+  if(!Valid(p))throw new ArgumentException();
+  if(p.Length>3)p=p.TrimEnd('\\');
+  if(!Directory.Exists(p)&&!File.Exists(p)){
+   var matches=Regex.Matches(p,@"\.[A-Za-z0-9]{1,12}(?=[,;]?\s)");
+   for(int i=matches.Count-1;i>=0&&i>=matches.Count-5;i--){
+    string candidate=p.Substring(0,matches[i].Index+matches[i].Length);
+    if(Valid(candidate)&&File.Exists(candidate)){p=candidate;break;}
+   }
+  }
+  var attr=File.GetAttributes(p);
+  bool dir=(attr&FileAttributes.Directory)!=0;
+  if(!dir && openFile && (attr&FileAttributes.ReparsePoint)==0 &&
+   Regex.IsMatch(Path.GetExtension(p),@"^\.(mov|mp4|m4v|mxf|avi|mkv|webm|wmv|mpg|mpeg|m2ts|mp3|wav|aif|aiff|flac|m4a|aac|ogg|jpg|jpeg|png|gif|webp|tiff?|bmp|exr|dpx|heic|psd|psb|ai|pdf|txt|docx|xlsx|pptx|aep|prproj)$",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant))
+   return new ProcessStartInfo(p){UseShellExecute=true,Verb="open"};
+  if(!dir)p=Path.GetDirectoryName(p);
+  if(p==null)throw new IOException();
+  return new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows),"explorer.exe"),"\""+(p.EndsWith("\\")?p+".":p)+"\""){UseShellExecute=false};
+ }
+ static void Main(){
+  var json=new JavaScriptSerializer();
+  string err=null;
+  try{
+   var reader=new BinaryReader(Console.OpenStandardInput());
+   int len=reader.ReadInt32();
+   if(len<1||len>8192)return;
+   var req=json.Deserialize<Request>(Encoding.UTF8.GetString(reader.ReadBytes(len)));
+   Process.Start(Target(req.path,req.openFile));
+  }catch(System.ComponentModel.Win32Exception){err="기본 앱을 확인하세요. 파일을 열 수 없습니다.";}catch(ArgumentException){err="지원하지 않는 경로입니다.";}
+   catch{err="경로를 찾을 수 없습니다. 연결 상태와 접근 권한을 확인하세요.";}
+  var bytes=Encoding.UTF8.GetBytes(json.Serialize(new {ok=err==null,error=err}));
+  using(var writer=new BinaryWriter(Console.OpenStandardOutput())){writer.Write(bytes.Length);writer.Write(bytes);}
+ }
+}
+

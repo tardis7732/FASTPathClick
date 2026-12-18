@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>구글챗 경로바로열기</title>
+<style>
+:root{color-scheme:light dark;--ink:#191f28;--muted:#596574;--surface:#fff;--panel:#f4f6f8;--hover:#edf1f4;--track:#a5afbc;--green:#00ac70}
+@media(prefers-color-scheme:dark){:root{--surface:#191c20;--ink:#f4f6f8;--muted:#b6c0cb;--panel:#272c32;--hover:#30363e;--track:#727d88}}
+*{box-sizing:border-box}
+body{margin:0;width:352px;padding:20px;background:var(--surface);color:var(--ink);font:400 14px/20px "Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all}
+header{display:flex;align-items:center;gap:10px}
+h1{font-size:18px;line-height:26px;letter-spacing:-.045em;margin:0}
+p{margin:8px 0 18px;color:var(--muted)}
+label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:16px;background:var(--panel);cursor:pointer;user-select:none}
+label:hover{background:var(--hover)}
+strong{font-size:16px;line-height:22px}
+small{display:block;font-size:13px;line-height:18px;margin-top:4px;color:var(--muted)}
+input{appearance:none;flex:none;width:42px;height:24px;background:var(--track);padding:3px;border-radius:20px;margin:0;cursor:pointer;transition:background .16s}
+input:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002;transition:transform .16s}
+input:checked{background:var(--green)}
+input:checked:before{transform:translateX(18px)}
+input:focus-visible{outline:2px solid #1584ef;outline-offset:3px}
+input:disabled{opacity:.6}
+@media(prefers-reduced-motion:reduce){input,input:before{transition:none}}
+@media(forced-colors:active){input{appearance:auto}input:before{display:none}}
+</style>
+<header><img src="icon128.png" width="32" height="32" alt=""><h1>구글챗 경로바로열기</h1></header>
+<p>채팅에 올라온 폴더 경로를 탐색기로 열어요.</p>
+<label><span><strong id="name">파일 바로 열기</strong><small id="hint" aria-live="polite">파일이 있는 폴더를 열어요.</small></span>
+<input type="checkbox" role="switch" id="openFile" aria-labelledby="name" aria-describedby="hint" disabled></label>
+<script src="popup.js"></script>
+</html>
