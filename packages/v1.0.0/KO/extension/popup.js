@@ -2,9 +2,23 @@ const $=id=>document.getElementById(id);
 let s,current='',grants=[];
 const say=text=>$('status').textContent=text;
 const allowed=site=>builtins.includes(site)||grants.includes(site+'/*')||grants.includes(new URL(site).protocol+'//*/*');
+function paint(value){
+ const items=[...document.querySelectorAll('.options input')];
+ const choice=items.find(item=>item.value===value)||items[0];
+ choice.checked=true;
+ $('choice').textContent=choice.getAttribute('aria-label');
+ $('example').dataset.fpc=choice.value;
+}
+document.querySelector('.options').onchange=async e=>{
+ const highlight=e.target.value;
+ paint(highlight);
+ try{await save({highlight});s.highlight=highlight}
+ catch{paint(s.highlight);say('저장하지 못했어요. 다시 시도해 주세요.')}
+};
 async function render(){
  s=await chrome.storage.local.get(defaults);
  grants=(await chrome.permissions.getAll()).origins||[];
+ paint(s.highlight);
  $('openFile').checked=s.openFile;
  $('hint').textContent=s.openFile?'모든 형식을 열어요. 실행 파일에 주의하세요.':'파일이 있는 폴더를 열어요.';
  $('liveAll').checked=s.liveAll;

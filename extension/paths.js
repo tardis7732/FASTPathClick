@@ -1,6 +1,6 @@
 const broad=['https://*/*','http://*/*'];
 const builtins=['https://chat.google.com','https://mail.google.com'];
-const defaults={openFile:false,everywhere:false,liveAll:false,sites:builtins,live:builtins};
+const defaults={highlight:'green',openFile:false,everywhere:false,liveAll:false,sites:builtins,live:builtins};
 function siteOf(value){
  try{const u=new URL(value);if(!['http:','https:'].includes(u.protocol)||u.username||u.password||u.hostname.includes('*')||u.hostname.includes(':'))return '';return u.protocol+'//'+u.hostname}catch{return ''}
 }

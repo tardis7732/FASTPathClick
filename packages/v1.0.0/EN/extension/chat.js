@@ -11,7 +11,7 @@
   for(const {a,b,path} of parsePaths(node.data)){
 
    const link=document.createElement('span');
-   link.className=cls;
+   link.className=cls;link.dataset.fpc=settings.highlight;
    link.setAttribute('role','link');
    link.tabIndex=0;
    link.title=settings.openFile?'Open folder or use the default app':'Open in File Explorer';
@@ -96,6 +96,7 @@
   if(area!=='local')return;
   const was=matchesSite(location.href,settings),previousLive=isLive(settings);
   settings=await chrome.storage.local.get(defaults);
+  if(_.highlight)for(const link of document.querySelectorAll('.'+cls))if(links.has(link))link.dataset.fpc=settings.highlight;
   if(was!==matchesSite(location.href,settings)||window.top!==window.self||previousLive!==isLive(settings))refresh();
   else if(_.openFile)for(const link of document.querySelectorAll('.'+cls))if(links.has(link))link.title=settings.openFile?'Open folder or use the default app':'Open in File Explorer';
  });

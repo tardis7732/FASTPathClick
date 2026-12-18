@@ -2,9 +2,23 @@ const $=id=>document.getElementById(id);
 let s,current='',grants=[];
 const say=text=>$('status').textContent=text;
 const allowed=site=>builtins.includes(site)||grants.includes(site+'/*')||grants.includes(new URL(site).protocol+'//*/*');
+function paint(value){
+ const items=[...document.querySelectorAll('.options input')];
+ const choice=items.find(item=>item.value===value)||items[0];
+ choice.checked=true;
+ $('choice').textContent=choice.getAttribute('aria-label');
+ $('example').dataset.fpc=choice.value;
+}
+document.querySelector('.options').onchange=async e=>{
+ const highlight=e.target.value;
+ paint(highlight);
+ try{await save({highlight});s.highlight=highlight}
+ catch{paint(s.highlight);say('Could not save. Please try again.')}
+};
 async function render(){
  s=await chrome.storage.local.get(defaults);
  grants=(await chrome.permissions.getAll()).origins||[];
+ paint(s.highlight);
  $('openFile').checked=s.openFile;
  $('hint').textContent=s.openFile?'All types, including executables.':'Open the containing folder.';
  $('liveAll').checked=s.liveAll;

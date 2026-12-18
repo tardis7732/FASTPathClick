@@ -42,6 +42,8 @@ Use **Sites** to add the current site, enter an address, remove a site or restor
 
 ## Usage and limits
 
+**Path highlight** changes only the background. Choose green, blue, purple, hot pink, gray or **None**. Paths remain clickable with their original text color. The popup and highlights follow the browser’s light or dark preference.
+
 Enable **Open files directly** in the popup to open any file type through Windows. Files may require an associated app. Common executable and script types prompt before opening. Other files may also run code. UNC shares prompt before connecting. Only open trusted paths. Long paths are attempted, subject to Windows and application support. Formatting that splits a path can prevent detection.
 
 ```text

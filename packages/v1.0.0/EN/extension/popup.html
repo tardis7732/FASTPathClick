@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>FASTPathClick</title>
+<link rel="stylesheet" href="chat.css">
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#191f28;--text:#333d4b;--sub:#687482;--line:#edf0f3;--soft:#f2f4f6;--accent:#00ad6b;--active:#007c52;--off:#c8cfd8}
 @media(prefers-color-scheme:dark){:root{--bg:#17181b;--ink:#f9fafb;--text:#e5e8eb;--sub:#aeb6c1;--line:#32353b;--soft:#282b31;--active:#58e4a5;--off:#555e6b}}
@@ -56,6 +57,21 @@ li span button{display:inline-flex;color:var(--active);height:22px;margin-left:6
 #status{margin:0;padding:10px 20px;background:var(--soft);color:var(--text)}
 [hidden],#status:empty{display:none}
 @media(prefers-reduced-motion:reduce){*,:before{transition:none!important}}
+.palette{border-top:1px solid var(--line);padding:17px 0 8px}
+.heading{display:flex;align-items:center;gap:13px}
+#choice{margin-left:auto;font-size:13px;color:var(--sub)}
+.options{display:flex;justify-content:space-between;margin:16px 1px}
+.options label{display:grid;place-items:center;width:38px;height:38px;position:relative}
+.options input{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;border-radius:7px}
+.options i{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--dot);pointer-events:none}
+.options input:checked+i{outline:2px solid var(--ink);outline-offset:3px}
+.options input:checked+i:after{content:"";height:10px;width:5px;border:solid white;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.options label:last-child i{border:1.6px solid #b4bdc8}
+.options label:last-child i:before{content:"";width:26px;height:1.6px;transform:rotate(-45deg);background:#b4bdc8}
+.options label:last-child input:checked+i:after{display:none}
+.sample{display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-radius:11px;padding:13px 14px}
+.sample small{margin:0;font-size:12px}
+#example{font:500 14px "Segoe UI",sans-serif;letter-spacing:0;padding:2px 5px;cursor:default!important}
 </style>
 <header><img src="icon128.png" width="28" height="28" alt=""><h1>FASTPathClick</h1></header>
 <nav role="tablist" aria-label="FASTPathClick">
@@ -67,6 +83,16 @@ li span button{display:inline-flex;color:var(--active);height:22px;margin-left:6
 <button id="grant" class="primary" hidden>Allow access to all sites</button>
 <label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><span><b>Live on all sites</b><small id="liveHint"></small></span><input type="checkbox" role="switch" id="liveAll"></label>
 <label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-8M14 3h7v7M21 3 10 14"/></svg><span><b>Open files directly</b><small id="hint"></small></span><input type="checkbox" role="switch" id="openFile"></label>
+<div class="palette"><div class="heading"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c2 0 2.7-1.5 1.7-3.1-1.1-1.9.4-3.5 2.2-3.5H18c5.9 0 3.9-11.4-6-11.4Z"/><path stroke-width="3" d="M7 12h.01M10 8h.01M15 8h.01"/></svg><b>Path highlight</b><span id="choice"></span></div>
+<div class="options" role="radiogroup" aria-label="Path highlight">
+<label title="Green" style="--dot:#009b64"><input aria-label="Green" type="radio" name="color" value="green"><i></i></label>
+<label title="Blue" style="--dot:#3477de"><input aria-label="Blue" type="radio" name="color" value="blue"><i></i></label>
+<label title="Purple" style="--dot:#8255d7"><input aria-label="Purple" type="radio" name="color" value="purple"><i></i></label>
+<label title="Hot pink" style="--dot:#ed1684"><input aria-label="Hot pink" type="radio" name="color" value="pink"><i></i></label>
+<label title="Gray" style="--dot:#737d8b"><input aria-label="Gray" type="radio" name="color" value="gray"><i></i></label>
+<label title="None" style="--dot:transparent"><input aria-label="None" type="radio" name="color" value="none"><i></i></label>
+</div>
+<div class="sample"><small>Preview</small><span class="fastpathclick-path" id="example">D:&#92;Atlas&#92;Review&#92;Teaser.mov</span></div></div>
 </section>
 <section id="sites" role="tabpanel" aria-labelledby="manage" hidden>
 <div class="row"><span id="current"></span><button id="add" class="primary">Add current site</button></div>

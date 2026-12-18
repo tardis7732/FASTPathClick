@@ -48,5 +48,13 @@
   "추가": "Add",
   "실시간 설정을 저장했습니다.": "Live setting saved.",
   "실시간": "Live",
-  "Windows 또는 연결 앱에서 이 길이의 경로를 열 수 없습니다.": "Windows or the associated app cannot open a path this long."
+  "Windows 또는 연결 앱에서 이 길이의 경로를 열 수 없습니다.": "Windows or the associated app cannot open a path this long.",
+  "초록": "Green",
+  "파랑": "Blue",
+  "보라": "Purple",
+  "핫핑크": "Hot pink",
+  "회색": "Gray",
+  "없음": "None",
+  "경로 강조색": "Path highlight",
+  "미리보기": "Preview"
 }
